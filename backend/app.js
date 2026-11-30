@@ -21,6 +21,10 @@ app.use(
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+app.get('/', (_req, res) => {
+  res.json({ success: true, message: 'ZARBAFT Chopon API is running' });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ success: true, message: 'ZARBAFT Chopon API is running' });
 });
