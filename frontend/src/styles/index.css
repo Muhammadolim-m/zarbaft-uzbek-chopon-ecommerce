@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FBF8F1;
+    color: #072920;
+  }
+}
+
+/* Subtle Uzbek Islimi / Geometric Lattice Watermark */
+.uzbek-pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C6A45C' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 12L52 40L40 68L28 40Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.uzbek-border-ornament {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #C6A45C 0px,
+    #C6A45C 12px,
+    transparent 12px,
+    transparent 18px,
+    #0B3B2E 18px,
+    #0B3B2E 24px,
+    transparent 24px,
+    transparent 30px
+  );
+  height: 2px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.5s ease-out forwards;
+}
