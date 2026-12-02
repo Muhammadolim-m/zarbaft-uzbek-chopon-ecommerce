@@ -1,10 +1,8 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: './backend/.env' });
-
 import app from '../backend/app.js';
 import connectDB from '../backend/config/db.js';
 import { configureCloudinary } from '../backend/config/cloudinary.js';
 import { ensureAdminExists } from '../backend/utils/seedAdmin.js';
+import { seedInitialData } from '../backend/utils/seedData.js';
 
 let isInitialized = false;
 let initPromise = null;
@@ -16,6 +14,7 @@ const initServerless = async () => {
       await connectDB();
       configureCloudinary();
       await ensureAdminExists();
+      await seedInitialData();
       isInitialized = true;
     })().catch((err) => {
       initPromise = null;

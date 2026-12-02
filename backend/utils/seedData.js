@@ -46,10 +46,7 @@ const sampleCategories = [
   },
 ];
 
-const runSeed = async () => {
-  await connectDB();
-  await ensureAdminExists();
-
+export const seedInitialData = async () => {
   const existingSettings = await Setting.findOne();
   if (!existingSettings) {
     await Setting.create({});
@@ -212,14 +209,18 @@ const runSeed = async () => {
     await Product.insertMany(sampleProducts);
     console.log(`Seeded ${sampleProducts.length} chopon products.`);
   }
-
-  console.log('Database seed completed.');
-  process.exit(0);
 };
 
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}`) {
-  runSeed().catch((err) => {
-    console.error('Seed error:', err);
-    process.exit(1);
-  });
+  connectDB()
+    .then(async () => {
+      await ensureAdminExists();
+      await seedInitialData();
+      console.log('Database seed completed.');
+      process.exit(0);
+    })
+    .catch((err) => {
+      console.error('Seed error:', err);
+      process.exit(1);
+    });
 }
